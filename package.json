@@ -1,0 +1,31 @@
+{
+  "name": "codexmod",
+  "version": "0.2.1",
+  "description": "A CDP-based mod launcher for Codex, bundled with Codex Components as its first mod.",
+  "type": "module",
+  "bin": {
+    "codexmod": "./bin/codexmod.js",
+    "codexmod-install": "./scripts/install.mjs"
+  },
+  "scripts": {
+    "build:components": "node ./scripts/bundle-codex-components.mjs",
+    "build:mod": "node ./scripts/build-codexmod-components.mjs",
+    "install:local": "node ./scripts/install.mjs",
+    "start": "node ./bin/codexmod.js",
+    "reload": "node ./bin/codexmod.js reload",
+    "inject": "node ./src/injector.js",
+    "seed": "node ./src/seed-mods.js",
+    "test": "node --test scripts/install.test.mjs scripts/project-cleanup.test.mjs runtime/codexmod-runtime.test.cjs mods/codex-components/index.test.cjs",
+    "check": "node --check ./bin/codexmod.js && node --check ./src/injector.js && node --check ./src/seed-mods.js && node --check ./runtime/codexmod-runtime.js && node --check ./runtime/mods/command-palette.js && node --check ./runtime/mods/codex-components.js && node --check ./scripts/install.mjs && node --check ./scripts/bundle-codex-components.mjs && node --check ./scripts/build-codexmod-components.mjs && node --check ./mods/codex-components/index.source.js && node --check ./mods/codex-components/index.js && npm test"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "jsdom": "^29.1.1"
+  }
+}

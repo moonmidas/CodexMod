@@ -1,0 +1,17 @@
+{
+  "id": "com.codexmod.components",
+  "name": "Codex Components",
+  "version": "0.2.1",
+  "githubRepo": "moonmidas/CodexMod",
+  "description": "Structured Codex Components, media previews, and polished tables inside Codex chat.",
+  "author": {
+    "name": "moonmidas"
+  },
+  "tags": [
+    "components",
+    "artifacts",
+    "visuals",
+    "ui"
+  ],
+  "scope": "renderer"
+}

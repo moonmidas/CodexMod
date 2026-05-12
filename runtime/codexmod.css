@@ -1,0 +1,406 @@
+:root {
+  --codexmod-bg: color-mix(in srgb, Canvas 94%, #0f172a 6%);
+  --codexmod-panel: color-mix(in srgb, Canvas 96%, #111827 4%);
+  --codexmod-text: color-mix(in srgb, CanvasText 92%, #111827 8%);
+  --codexmod-muted: color-mix(in srgb, CanvasText 58%, transparent);
+  --codexmod-border: color-mix(in srgb, CanvasText 14%, transparent);
+  --codexmod-accent: #10a37f;
+  --codexmod-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+}
+
+.codexmod-palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: none;
+  place-items: start center;
+  padding-top: min(18vh, 136px);
+  background: rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(8px);
+}
+
+.codexmod-palette-overlay.is-open {
+  display: grid;
+}
+
+.codexmod-palette {
+  width: min(680px, calc(100vw - 32px));
+  overflow: hidden;
+  border: 1px solid var(--codexmod-border);
+  border-radius: 12px;
+  background: var(--codexmod-panel);
+  color: var(--codexmod-text);
+  box-shadow: var(--codexmod-shadow);
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.codexmod-palette-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--codexmod-border);
+}
+
+.codexmod-palette-mark {
+  display: inline-grid;
+  min-width: 42px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid var(--codexmod-border);
+  border-radius: 7px;
+  color: var(--codexmod-muted);
+  font-size: 12px;
+}
+
+.codexmod-palette-input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--codexmod-text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.codexmod-palette-list {
+  max-height: min(420px, 52vh);
+  overflow: auto;
+  padding: 8px;
+}
+
+.codexmod-palette-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 54px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.codexmod-palette-item.is-selected {
+  background: color-mix(in srgb, var(--codexmod-accent) 12%, transparent);
+}
+
+.codexmod-palette-item-main {
+  display: grid;
+  min-width: 0;
+}
+
+.codexmod-palette-item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.codexmod-palette-item-subtitle {
+  overflow: hidden;
+  color: var(--codexmod-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.codexmod-palette-item-mod {
+  flex: 0 0 auto;
+  color: var(--codexmod-muted);
+  font-size: 12px;
+}
+
+.codexmod-palette-empty {
+  padding: 24px;
+  color: var(--codexmod-muted);
+  text-align: center;
+}
+
+.codexmod-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483647;
+  max-width: min(360px, calc(100vw - 36px));
+  transform: translateY(8px);
+  border: 1px solid var(--codexmod-border);
+  border-radius: 9px;
+  background: var(--codexmod-panel);
+  color: var(--codexmod-text);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  padding: 10px 12px;
+  transition: opacity 150ms ease, transform 150ms ease;
+  font: 13px/1.35 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.codexmod-toast.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.codexmod-toast-warn {
+  border-color: color-mix(in srgb, #f59e0b 45%, var(--codexmod-border));
+}
+
+.codexmod-settings-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: none;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(8px);
+}
+
+.codexmod-settings-overlay.is-open {
+  display: grid;
+}
+
+.codexmod-fallback-settings {
+  width: min(860px, calc(100vw - 32px));
+  min-width: 0;
+  max-height: min(760px, calc(100vh - 32px));
+  overflow: auto;
+  border: 1px solid var(--codexmod-border);
+  border-radius: 12px;
+  background: var(--codexmod-panel);
+  color: var(--codexmod-text);
+  box-shadow: var(--codexmod-shadow);
+  font: 14px/1.4 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.codexmod-settings-native {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  min-width: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.codexmod-fallback-settings-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px;
+  border-bottom: 1px solid var(--codexmod-border);
+}
+
+.codexmod-fallback-settings-header h2,
+.codexmod-settings-group h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.codexmod-fallback-settings-header p {
+  margin: 4px 0 0;
+  color: var(--codexmod-muted);
+  font-size: 13px;
+}
+
+.codexmod-icon-button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--codexmod-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--codexmod-muted);
+  cursor: pointer;
+  font: 18px/1 ui-sans-serif, system-ui;
+}
+
+.codexmod-fallback-settings-body,
+.codexmod-builtin-settings {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+
+.codexmod-fallback-settings-body {
+  padding: 18px;
+}
+
+.codexmod-settings-group {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.codexmod-settings-group-description {
+  margin: -8px 0 0;
+  color: var(--color-text-secondary, var(--codexmod-muted));
+  font: inherit;
+}
+
+.codexmod-settings-card,
+.codexmod-native-settings-card {
+  display: grid;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--codexmod-border);
+  border-radius: 12px;
+  background: var(--color-background-secondary, color-mix(in srgb, CanvasText 12%, Canvas 88%));
+  overflow: hidden;
+}
+
+.codexmod-native-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 74px;
+  padding: 16px 20px;
+  color: var(--codexmod-text);
+}
+
+.codexmod-native-settings-row + .codexmod-native-settings-row {
+  border-top: 1px solid var(--codexmod-border);
+}
+
+.codexmod-native-settings-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.codexmod-native-settings-title {
+  color: var(--codexmod-text);
+  font-weight: 500;
+}
+
+.codexmod-native-settings-description {
+  color: var(--color-text-secondary, var(--codexmod-muted));
+  line-height: 1.35;
+}
+
+.codexmod-native-settings-switch {
+  appearance: none;
+  position: relative;
+  order: 3;
+  width: 34px;
+  height: 20px;
+  margin: 0 0 0 auto;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, CanvasText 22%, transparent);
+  cursor: pointer;
+}
+
+.codexmod-native-settings-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  transition: transform 120ms ease;
+}
+
+.codexmod-native-settings-switch:checked {
+  background: var(--color-accent-primary, #6d2aff);
+}
+
+.codexmod-native-settings-switch:checked::after {
+  transform: translateX(14px);
+}
+
+.codexmod-native-settings-value {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(45%, 420px);
+  margin-left: auto;
+  color: var(--color-text-secondary, var(--codexmod-muted));
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.codexmod-native-settings-button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-background-tertiary, color-mix(in srgb, CanvasText 14%, Canvas 86%));
+  color: var(--codexmod-text);
+  cursor: pointer;
+  padding: 0 16px;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.codexmod-extension-settings {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.codexmod-settings-native .codexmod-extension-settings {
+  display: contents;
+}
+
+.codexmod-extension-settings-page {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--codexmod-border);
+}
+
+.codexmod-extension-settings-page:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.codexmod-extension-settings-page header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.codexmod-extension-settings-page h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.codexmod-extension-settings-page small {
+  min-width: 0;
+  color: var(--codexmod-muted);
+  overflow-wrap: anywhere;
+}
+
+.codexmod-extension-settings-body {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.codexmod-extension-settings-body > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
